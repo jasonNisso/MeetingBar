@@ -27,6 +27,8 @@ struct AutomaticEventJoinPicker: View {
                     Text("general_one_minute_before".loco()).tag(TimeBeforeEvent.minuteBefore)
                     Text("general_three_minute_before".loco()).tag(TimeBeforeEvent.threeMinuteBefore)
                     Text("general_five_minute_before".loco()).tag(TimeBeforeEvent.fiveMinuteBefore)
+                    Text("general_one_minute_after".loco()).tag(TimeBeforeEvent.oneMinuteAfter)
+                    Text("general_two_minute_after".loco()).tag(TimeBeforeEvent.twoMinuteAfter)
                 }.frame(width: 220, alignment: .leading).labelsHidden().disabled(!automaticEventJoin)
             }
 

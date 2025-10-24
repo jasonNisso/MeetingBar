@@ -143,6 +143,8 @@ enum TimeBeforeEvent: Int, Defaults.Serializable, Codable {
     case minuteBefore = 60
     case threeMinuteBefore = 180
     case fiveMinuteBefore = 300
+    case oneMinuteAfter = -60
+    case twoMinuteAfter = -120
 }
 
 enum TimeBeforeEventEnd: Int, Defaults.Serializable, Codable {

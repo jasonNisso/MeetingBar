@@ -96,7 +96,15 @@ class ActionsOnEventStart: NSObject {
              * ------------------------
              */
             let actionTimeForEventAutoJoin = Double(Defaults[.automaticEventJoinTime].rawValue)
-            let nonAlldayCandidateForAutoJoin = (timeInterval > -15 && timeInterval < actionTimeForEventAutoJoin)
+            let nonAlldayCandidateForAutoJoin: Bool
+            
+            if actionTimeForEventAutoJoin < 0 {
+                // For "after start" cases (negative values), check if we're within the time window after event start
+                nonAlldayCandidateForAutoJoin = (timeInterval <= 0 && timeInterval >= actionTimeForEventAutoJoin)
+            } else {
+                // For "before start" cases (positive values), use existing logic
+                nonAlldayCandidateForAutoJoin = (timeInterval > -15 && timeInterval < actionTimeForEventAutoJoin)
+            }
 
             if autoJoinActionActive && (nonAlldayCandidateForAutoJoin || allDayCandidate) {
                 var events = Defaults[.processedEventsForAutoJoin]
